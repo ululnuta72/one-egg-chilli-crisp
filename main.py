@@ -41,6 +41,10 @@ def validate(text):
         raise ValueError("line must carry no hashtags or links")
     if not text.isascii():
         raise ValueError("line should stay plain ASCII")
+    if "egg" not in text.lower():
+        raise ValueError("line must name the egg it upgrades")
+    if len(promises_kept(text)) < len(PROMISES):
+        raise ValueError("line must promise crispy, runny and fiery")
     return text
 
 
